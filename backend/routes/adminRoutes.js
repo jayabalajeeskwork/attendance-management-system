@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { protect, adminOnly } from "../middleware/auth.js";
+import { adminDashboard, adminAttendance, getAdminSettings, updateAdminSettings, correctAttendance } from "../controllers/attendanceController.js";
+import { listEmployees, createEmployee, updateEmployee } from "../controllers/employeeController.js";
+const router = Router();
+router.use(protect, adminOnly);
+router.get("/dashboard", adminDashboard);
+router.get("/employees", listEmployees);
+router.post("/employees", createEmployee);
+router.patch("/employees/:id", updateEmployee);
+router.get("/attendance", adminAttendance);
+router.get("/settings", getAdminSettings);
+router.put("/settings", updateAdminSettings);
+router.patch("/attendance/:id/correction", correctAttendance);
+export default router;

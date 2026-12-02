@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { protect } from "../middleware/auth.js";
+import { verification, checkIn, checkOut, today, myHistory } from "../controllers/attendanceController.js";
+const router = Router();
+router.use(protect);
+router.get("/verification", verification);
+router.post("/check-in", checkIn);
+router.post("/check-out", checkOut);
+router.get("/today", today);
+router.get("/my", myHistory);
+export default router;
